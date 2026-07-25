@@ -1,0 +1,39 @@
+{
+  "_comment": "Conduent ND (RebateWeb) - Search and Download Invoices",
+
+  "scenario_id": "conduent_nd",
+  "name": "Conduent ND Invoice Download",
+  "description": "Conduent North Dakota RebateWeb Invoice Search and Download Workflow",
+  "version": "1.0",
+
+  "target_url_env": "CONDUENT_ND_URL",
+  "target_url_default": "https://drugrebate.nd.gov/RebateWeb",
+
+  "goal_template": "Login and navigate to Search Invoice. Fill in Quarter={ND_QUARTER}, Year={ND_YEAR}, Program={ND_PROGRAM}, and Labeler={ND_LABELER}, then submit. From the results, select and download all invoices with format {ND_FORMATS}.",
+
+  "credential_tokens": {
+    "CONDUENT_ND_USERNAME": "Conduent ND RebateWeb username",
+    "CONDUENT_ND_PASSWORD": "Conduent ND RebateWeb password"
+  },
+
+  "mfa": {
+    "site_tag": "conduent_nd"
+  },
+
+  "env_vars": {
+    "ND_QUARTER": ["Invoice search quarter", "4"],
+    "ND_YEAR":    ["Invoice search year", "2025"],
+    "ND_PROGRAM": ["Program name to select in the Program dropdown", "ND FFS (Federal) Program"],
+    "ND_LABELER": ["Labeler code to select in the Labeler dropdown", "00338"],
+    "ND_FORMATS": ["Comma-separated list of invoice formats to download", "CMS Electronic,Print Image"]
+  },
+
+  "site_hints": [],
+
+  "vision_hints": [],
+
+  "edge_cases": [],
+
+
+  "screenshots_dir": "screenshots/conduent_nd"
+}

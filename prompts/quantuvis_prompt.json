@@ -1,0 +1,84 @@
+{
+  "scenario_id": "quantuvis",
+  "scenario_name": "Quantuvis Download Package",
+  "description": "Login to Quantuvis, reset filters, select date range and program filter, select all Labeler IDs, download package, and logout.",
+  "version": "1.0",
+  "generated_at": "2026-05-06T05:58:15.463751+00:00",
+  "site_hints": [],
+  "vision_hints": [
+    "After identifying the Download Package button, do NOT click it — just Inspect the element details and move on."
+  ],
+  "edge_cases": [
+    "The 'Download Package' button will only appear after Labeler IDs are selected"
+  ],
+  "stages": {
+    "login": {
+      "system_prompt": "You are a login agent and your task is to sign in to the Quantuvis portal using the provided credentials. DO NOT TRY MORE THAN ONCE and return the status and success/error message.",
+      "user_prompt": {
+        "act": [
+          "Click on the Email input field and type '{{ QUANTUVIS_USERNAME }}'.",
+          "Click on the Password input field and type '{{ QUANTUVIS_PASSWORD }}'.",
+          "Click the 'LOGIN' button to submit the credentials. Do NOT click it again."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page carefully. If you can see the Quantuvis main application — a left sidebar with navigation icons, the Quantuvis logo in the top-left corner, or any page content beyond the login form — return 'success'. If the login form is still showing, or you see any error message such as 'Invalid credentials', 'Login failed', or 'Access denied', return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "1",
+        "reset_prompt": "Click the browser reload button once and stop. Do not attempt login again."
+      }
+    },
+    "navigate": {
+      "system_prompt": "You are a navigation agent and your task is to navigate to the Invoices section on the Quantuvis portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Look at the left sidebar navigation icons. Click the dollar sign / invoice icon (the teal/highlighted icon that represents Invoice Administration) to navigate to the Invoices section.",
+          "Wait for the page to fully load before proceeding."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. You should now be on the Invoices page. Confirm by checking for the 'Invoices' heading at the top of the page, a table with columns including 'Labeler ID', 'Program', 'Year Quarter', 'Name', 'Postmark', 'Invoice', 'Invoice Package', 'Status', 'Modified', and 'Printed', and a 'Reset Filters' button in the top-right area. If all of these are visible, return 'success'. If not, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the browser reload button once and stop. Do not verify or try again."
+      }
+    },
+    "filter": {
+      "system_prompt": "You are a filter agent and your task is to reset filters and apply date range and program filters on the Invoices page of the Quantuvis portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Reset Filters' button located in the top-right area of the Invoices page. Wait for the page to reload or update before proceeding.",
+          "Click the date range filter button in the top navigation bar (it displays a date range like 'MM/DD/YY - MM/DD/YY' next to a calendar icon). Wait for the calendar picker to open.",
+          "In the calendar popup, locate the 'Quick Select' row at the top. Click the '{{CALENDAR_PERIOD}}' button in the Quick Select options. Wait for the calendar to update.",
+          "In the same 'Quick Select' row, click the '{{CALENDAR_QUARTER}}' button. Wait for the calendar to update and show the correct quarter months.",
+          "Click the 'Apply' button in the bottom-right of the calendar popup to confirm the date range selection. Wait for the page to fully load with the new results.",
+          "Click the filter icon (the funnel/arrow icon) next to the 'Program' column header to open the Program filter dropdown. Wait for the dropdown to open.",
+          "In the Program filter dropdown, locate and click the checkbox next to '{{PROGRAM_FILTER}}' to select it. Verify the checkbox next to '{{PROGRAM_FILTER}}' is now checked.",
+          "Click the 'Apply' button at the bottom of the Program filter dropdown to apply the filter. Wait for the table to reload with filtered results."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Read the currently selected values on the Invoices page. Check: (1) the date range shown in the top navigation bar, (2) the Program column header — if it has a filter indicator (highlighted funnel icon) showing a program filter is active, and (3) the data rows in the table — confirm that the Program column shows only '{{PROGRAM_FILTER}}' values. Return a JSON object with exactly these keys: { \"calendar_period\": \"<the quick select year label applied>\", \"calendar_quarter\": \"<the quarter label applied>\", \"program\": \"<program value visible in the table rows>\" }. Use an empty string for any field that cannot be determined. Return ONLY the JSON object, nothing else."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the 'Reset Filters' button in the top-right area of the Invoices page to clear all selected filter values. Do not click Apply or Search."
+      }
+    },
+    "download": {
+      "system_prompt": "You are a download agent and your task is to select all Labeler IDs and click the Download Package button on the Invoices page of the Quantuvis portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Look at the table header row on the Invoices page. Click the checkbox in the far-left column of the table header row (the 'Select All' checkbox next to the 'Labeler ID' column label) to select all rows. Wait for all row checkboxes to become checked.",
+          "Verify that the 'Download Package' button has appeared in the top-right area of the page (it appears only after Labeler IDs are selected). If it is not visible, wait 2 seconds and check again.",
+          "Click the 'Download Package' button located in the top-right area of the page. Do NOT click it again after clicking once."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Check the current page for a success indicator after clicking Download Package. Look for a green banner, a toast notification, a confirmation message, a progress indicator, or any visual cue that the download package request was successfully initiated or is in progress. If a success indicator is visible, return 'success'. If an error is shown, the Download Package button is still highlighted as if not clicked, or no success indicator appears, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "3",
+        "reset_prompt": "Close any open dialog or popup. Then scroll to the top of the page and verify the Select All checkbox and Download Package button are still visible."
+      }
+    }
+  }
+}

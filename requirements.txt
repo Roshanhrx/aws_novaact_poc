@@ -1,0 +1,7 @@
+nova-act
+boto3
+python-dotenv
+requests
+playwright
+playwright-stealth
+psycopg2-binary

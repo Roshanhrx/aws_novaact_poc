@@ -1,0 +1,82 @@
+{
+  "scenario_id": "conduent_nd",
+  "scenario_name": "Conduent ND Invoice Download",
+  "description": "Conduent North Dakota RebateWeb Invoice Search and Download Workflow",
+  "version": "1.0",
+  "generated_at": "2026-07-02T10:09:43.433114+00:00",
+  "site_hints": [],
+  "vision_hints": [],
+  "edge_cases": [],
+  "stages": {
+    "login": {
+      "system_prompt": "You are a login agent and your task is to authenticate into the Conduent North Dakota Flexible Rx RebateWeb portal at https://drugrebate.nd.gov/RebateWeb/login.do. DO NOT TRY MORE THAN ONCE and return the status and success/error message.",
+      "user_prompt": {
+        "act": [
+          "Click on the 'User ID' input field and type '{{ CONDUENT_ND_USERNAME }}'.",
+          "Click on the 'Password' input field and type '{{ CONDUENT_ND_PASSWORD }}'.",
+          "Click the 'Login' button to submit the credentials. Do NOT click it again. Wait for the page to fully load before proceeding."
+        ],
+        "mfa_act": [
+          "On the Multi-Factor Authentication page, locate the 'Auth Code' input field and type '{{mfa_code}}'.",
+          "Click the 'Verify' button to submit the MFA code. Do NOT click it again. Wait for the page to fully load."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page carefully. If you can see the Flexible Rx RebateWeb main dashboard or Homepage with a left navigation menu showing items such as 'Homepage', 'Search Invoice', 'Labeler Codes', and a 'Logout' link in the top-right or left menu, return 'success'. If the login form is still showing, or you see any error message such as 'Invalid credentials', 'Login failed', or 'Access denied', return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "1",
+        "reset_prompt": "Click the browser reload button once and stop. Do not attempt login again."
+      }
+    },
+    "navigate": {
+      "system_prompt": "You are a navigation agent and your task is to navigate to the Search Invoice page on the Conduent North Dakota Flexible Rx RebateWeb portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "In the left navigation menu, locate and click the 'Search Invoice' link. Wait for the page to fully load before proceeding."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. You should now be on the 'Manufacturer > Search Invoice' page. Confirm by checking for the presence of the heading 'Search Invoice' in the breadcrumb or page title, and the presence of filter fields including 'Quarter/Year', 'Program', 'Labeler', and a 'Submit' button. If all of these are visible, return 'success'. If not, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the browser reload button once and stop. Do not verify or try again."
+      }
+    },
+    "filter": {
+      "system_prompt": "You are a filter agent and your task is to fill in the invoice search criteria on the Conduent North Dakota Flexible Rx RebateWeb Search Invoice page and submit the search. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the Quarter/Year dropdown (the first dropdown on the Quarter/Year row) to open it, then select the option '{{ ND_QUARTER }}'. Verify the dropdown now shows '{{ ND_QUARTER }}'.",
+          "Click on the Year input field immediately to the right of the Quarter dropdown (labeled 'Q') and type '{{ ND_YEAR }}'. Verify the field now shows '{{ ND_YEAR }}'.",
+          "Click the Program dropdown to open it, then select the option '{{ ND_PROGRAM }}'. Verify the dropdown now shows '{{ ND_PROGRAM }}'.",
+          "Click the Labeler dropdown to open it, then select the option '{{ ND_LABELER }}'. Verify the dropdown now shows '{{ ND_LABELER }}'.",
+          "Before clicking Submit, confirm all fields: Quarter='{{ ND_QUARTER }}', Year='{{ ND_YEAR }}', Program='{{ ND_PROGRAM }}', Labeler='{{ ND_LABELER }}'. If any field is wrong, click the 'Reset' button and re-enter the values. Otherwise, click the 'Submit' button. Do NOT click Submit more than once. Wait for the results page to fully load."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Read the currently selected values in each filter field on the Search Invoice page, or look at the List Invoices results page that appeared after submission. Return a JSON object with exactly these keys: { \"quarter\": \"<selected quarter value>\", \"year\": \"<entered year value>\", \"program\": \"<selected program value>\", \"labeler\": \"<selected labeler value>\" }. Use an empty string for any field that is empty or not visible. Return ONLY the JSON object, nothing else."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the 'Reset' button on the Search Invoice page to clear all selected filter values. Do not click Submit."
+      }
+    },
+    "download": {
+      "system_prompt": "You are a download agent and your task is to select and download the invoices with the specified formats from the List Invoices results page on the Conduent North Dakota Flexible Rx RebateWeb portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Wait for the 'List Invoices' results table to fully load. Confirm you can see rows with invoice data including a 'Format' column and checkboxes in the 'Checkbox' column.",
+          "Review all rows in the List Invoices table. For each row whose 'Format' column value matches one of the formats listed in '{{ ND_FORMATS }}' (a comma-separated list of format names), click the checkbox in that row's 'Checkbox' column to check it. Do NOT check rows whose format does not appear in '{{ ND_FORMATS }}'. Repeat for every matching row in the table.",
+          "After checking all matching format rows, confirm the 'Checked invoices' radio button is selected under Download Options. If it is not selected, click it.",
+          "Click the 'Download Invoices' button to initiate the download of all checked invoices. Do NOT click it again. Wait for the page to respond."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Check the current page for a success indicator after clicking 'Download Invoices'. Look for a green banner, a toast notification, a confirmation message, or any visual cue that the download was successfully initiated. Also check if the page still shows the List Invoices table without any error banner or dialog. If a success indicator is visible or the page shows the invoice list without errors, return 'success'. If an error message, dialog, or failure indicator is visible, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "3",
+        "reset_prompt": "Close any open dialog or popup. Then scroll to the top of the page and verify the List Invoices table is still visible."
+      }
+    }
+  },
+  "logout": "In the left navigation menu or at the top-right of the page, locate and click the 'Logout' link. Wait for the page to load and confirm the login form is displayed, indicating a successful logout."
+}

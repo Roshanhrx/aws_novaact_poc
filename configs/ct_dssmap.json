@@ -1,0 +1,33 @@
+{
+  "_comment": "Connecticut DSSMAP Portal - Trade Files Drug Rebate Download",
+
+  "scenario_id": "ct_dssmap",
+  "name": "CT DSSMAP Drug Rebate Download",
+  "description": "Connecticut DSSMAP Portal Trade Files Drug Rebate File Transfer Download",
+  "version": "1.0",
+
+  "target_url_env": "CT_DSSMAP_URL",
+  "target_url_default": "https://www.ctdssmap.com/CTPortal/Provider/Secure-Site",
+
+  "goal_template": "Login, go to Trade Files -> download, select transaction type '{CT_TRANSACTION_TYPE}', and download the file whose Original File Name matches F{CT_YEAR_QTR}{CT_PROGRAM}_{CT_LABELER}.",
+
+  "credential_tokens": {
+    "CT_DSSMAP_USERNAME": "CT DSSMAP portal username",
+    "CT_DSSMAP_PASSWORD": "CT DSSMAP portal password"
+  },
+
+  "env_vars": {
+    "CT_YEAR_QTR":          ["Year and quarter combined (e.g. 20253 = 2025 Q3)", "20253"],
+    "CT_PROGRAM":           ["Program name portion of the file name", "ML"],
+    "CT_LABELER":           ["Labeler code portion of the file name", "00259"],
+    "CT_TRANSACTION_TYPE":  ["Transaction type to select in the Trade Files filter", "Drug Rebate File Transfer"]
+  },
+
+  "site_hints": [],
+
+  "vision_hints": [],
+
+  "edge_cases": [],
+
+  "screenshots_dir": "screenshots/ct_dssmap"
+}

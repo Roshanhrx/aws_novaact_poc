@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy this file to configs/your_scenario.json and replace every placeholder.",
+
+  "scenario_id": "your_scenario",
+  "name": "Your Scenario Name",
+  "description": "One-sentence description of what this automation does.",
+  "version": "1.0",
+
+  "target_url_env": "YOUR_SCENARIO_URL",
+  "target_url_default": "https://example.com/login",
+
+  "goal_template": "Login to the portal using {YOUR_USERNAME} and {YOUR_PASSWORD}, then complete the workflow described here.",
+
+  "credential_tokens": {
+    "YOUR_USERNAME": "Portal username or email",
+    "YOUR_PASSWORD": "Portal password"
+  },
+
+  "env_vars": {
+    "YOUR_FILTER_VALUE": ["Human-readable label for this setting", "default_value"]
+  },
+
+  "site_hints": [
+    "Hints sent to both the vision walk and script generator (popups, page quirks, etc.)"
+  ],
+
+  "vision_hints": [
+    "Hints sent only during the live browser walk"
+  ],
+
+  "script_notes": [
+    "Instructions sent only to the script generator after the walk completes"
+  ],
+
+  "edge_cases": [],
+
+  "screenshots_dir": "screenshots/your_scenario",
+
+  "max_steps": 35,
+  "framework": "novaact_act",
+  "output_script_path": "generated_scripts/your_scenario_novaact.py"
+}

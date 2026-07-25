@@ -1,0 +1,32 @@
+{
+  "_comment": "Wisconsin ForwardHealth Portal - Switch Manufacturer and Download Invoices",
+
+  "scenario_id": "wisconsin",
+  "name": "Wisconsin ForwardHealth Invoice Download",
+  "description": "Wisconsin ForwardHealth Invoice Download Workflow",
+  "version": "1.0",
+
+  "target_url_env": "WISCONSIN_URL",
+  "target_url_default": "https://www.forwardhealth.wi.gov/WIPortal/Default.aspx",
+
+  "goal_template": "Login to the Wisconsin ForwardHealth portal. Go to Account,select Switch Manufacturer, select the manufacturer with Labeler Code {WI_LABELER_CODE}, and click Switch To. Then navigate to Download Invoices and download the electronic format and PDF for each invoice",
+
+  "credential_tokens": {
+    "WISCONSIN_USERNAME": "Wisconsin ForwardHealth portal username",
+    "WISCONSIN_PASSWORD": "Wisconsin ForwardHealth portal password"
+  },
+
+  "env_vars": {
+    "WI_LABELER_CODE": ["Target manufacturer Labeler Code to switch to", "10019"]
+  },
+
+  "site_hints": [
+    "When clicking 'Switch To', a browser-native confirmation dialog may appear — this is a browser-level popup (not a page overlay). Click OK to confirm and proceed."
+  ],
+
+  "vision_hints": [],
+
+  "edge_cases": [],
+
+  "screenshots_dir": "screenshots/wisconsin"
+}

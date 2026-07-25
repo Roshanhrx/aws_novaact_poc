@@ -1,0 +1,41 @@
+{
+  "_comment": "Income Tax e-Filing Portal - AIS PDF Download",
+
+  "scenario_id": "ais_download",
+  "name": "AIS PDF Download",
+  "description": "Login to the Income Tax e-Filing portal, navigate to AIS, and download the PDF for the selected financial year.",
+  "version": "1.0",
+
+  "target_url_env": "LOGIN_URL",
+  "target_url_default": "https://eportal.incometax.gov.in/iec/foservices/#/login",
+
+  "goal_template": "Login to the Income Tax e-Filing portal using {INCOME_TAX_PAN} and {INCOME_TAX_PASSWORD}. Navigate to Annual Information Statement (AIS), select financial year {AIS_FINANCIAL_YEAR}, and download the AIS PDF.",
+
+  "credential_tokens": {
+    "INCOME_TAX_PAN": "Income Tax portal PAN / user ID",
+    "INCOME_TAX_PASSWORD": "Income Tax portal password"
+  },
+
+  "env_vars": {
+    "AIS_FINANCIAL_YEAR": ["Financial year label as shown in the portal dropdown", "F.Y. 2023-24"],
+    "LOCAL_PDF_DIR": ["Local directory for downloaded files", "C:\\path\\to\\downloads"],
+    "S3_BUCKET_NAME": ["Optional S3 bucket for upload", "your-s3-bucket"],
+    "S3_KEY_PREFIX": ["Optional S3 key prefix", "ais_downloads/"]
+  },
+
+  "site_hints": [
+    "The portal uses Angular reactive forms. Wait for each page to fully load before interacting.",
+    "Dismiss browser password-save prompts if they appear."
+  ],
+
+  "vision_hints": [],
+
+  "script_notes": [
+    "The generated script should save the downloaded PDF to LOCAL_PDF_DIR and optionally upload to S3."
+  ],
+
+  "edge_cases": [],
+
+  "screenshots_dir": "screenshots/ais_download",
+  "output_script_path": "generated_scripts/download_ais_novaact.py"
+}

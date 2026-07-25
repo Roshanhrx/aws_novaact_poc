@@ -1,0 +1,32 @@
+{
+  "_comment": "Quantuvis Workflow - Download Package by Program Filter",
+
+  "scenario_id": "quantuvis",
+  "name": "Quantuvis Download Package",
+  "description": "Login to Quantuvis, reset filters, select date range and program filter, select all Labeler IDs, download package, and logout.",
+  "version": "1.0",
+
+  "target_url_env": "QUANTUVIS_URL",
+  "target_url_default": "https://ia.quantuvis.net/",
+
+  "goal_template": "We want to login to the Quantuvis site. We need to reset the filter and select both {CALENDAR_PERIOD} and {CALENDAR_QUARTER} from the calendar. Then we need to select the `Program` filter {PROGRAM_FILTER} and select all the Labeler IDs for this filter and Download Package. Finally, we need to logout from the site.",
+
+  "credential_tokens": {
+    "QUANTUVIS_USERNAME": "Quantuvis login username/email",
+    "QUANTUVIS_PASSWORD": "Quantuvis login password"
+  },
+
+  "env_vars": {
+    "PROGRAM_FILTER":   ["Program filter value", "MNH"],
+    "CALENDAR_PERIOD":  ["Calendar year selection label", "Last Year"],
+    "CALENDAR_QUARTER": ["Calendar quarter selection label", "Q4"]
+  },
+
+  "site_hints": [],
+
+  "vision_hints": [],
+
+  "edge_cases": [],
+
+  "screenshots_dir": "screenshots/quantuvis"
+}

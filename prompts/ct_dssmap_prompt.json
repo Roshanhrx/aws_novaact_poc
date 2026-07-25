@@ -1,0 +1,77 @@
+{
+  "scenario_id": "ct_dssmap",
+  "scenario_name": "CT DSSMAP Drug Rebate Download",
+  "description": "Connecticut DSSMAP Portal Trade Files Drug Rebate File Transfer Download",
+  "version": "1.0",
+  "generated_at": "2026-05-28T10:56:40.945223+00:00",
+  "site_hints": [],
+  "vision_hints": [],
+  "edge_cases": [],
+  "stages": {
+    "login": {
+      "system_prompt": "You are a login agent and your task is to authenticate into the CT DSSMAP (Connecticut Department of Social Services Medical Assistance Program) portal at ctdssmap.com. DO NOT TRY MORE THAN ONCE and return the status and success/error message.",
+      "user_prompt": {
+        "act": [
+          "Click on the 'User ID' input field and type '{{ CT_DSSMAP_USERNAME }}'.",
+          "Click on the 'Password' input field and type '{{ CT_DSSMAP_PASSWORD }}'.",
+          "Click the 'login' button to submit the credentials."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page carefully. If you can see the CT DSSMAP Account Home page -- with a navigation bar that includes 'Trade Files', 'Messages', 'Account' tabs and a 'Current User:' label showing a username in the top-right corner -- return 'success'. If the login form is still showing, or you see any error message such as 'Invalid credentials', 'Login failed', or 'Access denied', return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "1",
+        "reset_prompt": "Click the browser reload button once and stop. Do not attempt login again."
+      }
+    },
+    "navigate": {
+      "system_prompt": "You are a navigation agent and your task is to navigate to the Trade Files Download section on the CT DSSMAP portal at ctdssmap.com. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Trade Files' menu item in the top navigation bar. Wait for the submenu to appear.",
+          "Click the 'download' link in the Trade Files submenu. Wait for the page to fully load."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. You should now be on the Trade Files Download page. Confirm by checking for the presence of the 'File Download Search' section header and a 'Transaction Type' dropdown field. If both are visible, return 'success'. If not, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the browser reload button once and stop. Do not verify or try again."
+      }
+    },
+    "filter": {
+      "system_prompt": "You are a filter agent and your task is to select a transaction type and search for files on the CT DSSMAP Trade Files Download page at ctdssmap.com. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Transaction Type' dropdown to open it.",
+          "Find and click the option '{{ CT_TRANSACTION_TYPE }}' from the dropdown list. Verify the field now shows '{{ CT_TRANSACTION_TYPE }}'.",
+          "Click the 'search' button to submit the search. Wait for the results table to fully load."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. Check the Transaction Type dropdown field to confirm it shows '{{ CT_TRANSACTION_TYPE }}'. Also confirm the 'Current Files Available for Download' table is visible below the search form and contains at least one data row. If the transaction type is correctly selected and the results table has at least one row, return 'success'. If the dropdown shows a different value, the table is missing, or it shows '*** No rows found ***', return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the 'clear' button next to the search button to reset all filters. Do not click Search."
+      }
+    },
+    "download": {
+      "system_prompt": "You are a download agent and your task is to locate and download a specific file from the CT DSSMAP Trade Files Download page at ctdssmap.com. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Look at the 'Current Files Available for Download' table. Scan the 'Original File Name' column on the current page for a row whose Original File Name starts with 'F{{ CT_YEAR_QTR }}{{ CT_PROGRAM }}_{{ CT_LABELER }}'.",
+          "If the matching file is not visible on the current page, check the pagination links at the bottom of the table (e.g. '1 2 3 ... Next >'). Click the next page number and wait for the page to load. Repeat scanning each page until the matching row is found.",
+          "Once you find the row whose 'Original File Name' column starts with 'F{{ CT_YEAR_QTR }}{{ CT_PROGRAM }}_{{ CT_LABELER }}', click that row once. Clicking the row directly initiates the file download on this site. There is no separate Download button. Do NOT click the row again after the first click.",
+          "After clicking the row, scroll down to confirm no error dialog or error message has appeared below the table."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. The file download was initiated by clicking the file row directly. Look at the results table and confirm the row whose 'Original File Name' starts with 'F{{ CT_YEAR_QTR }}{{ CT_PROGRAM }}_{{ CT_LABELER }}' is highlighted (shown in a dark/red highlight color) and that the page shows no error message or error dialog. If the row is highlighted and no error is visible, return 'success'. If an error banner or dialog is visible, or the row cannot be found, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "3",
+        "reset_prompt": "Close any open dialog or popup. Then scroll to the top of the page and wait for the table to be fully visible."
+      }
+    }
+  },
+  "logout": "Click the 'Logout' link located in the top-right corner of the page header. Wait for the 'Log Off Confirmation' page to appear showing 'Your secure online session is now closed.' Do not click anything else after the logout link."
+}

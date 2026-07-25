@@ -1,0 +1,82 @@
+{
+  "scenario_id": "wisconsin",
+  "scenario_name": "Wisconsin ForwardHealth Invoice Download",
+  "description": "Wisconsin ForwardHealth Invoice Download Workflow",
+  "version": "1.0",
+  "generated_at": "2026-05-25T20:13:26.004445+00:00",
+  "site_hints": [],
+  "vision_hints": [],
+  "edge_cases": [
+    "We should consider Labeler Code and Not Parent Labeler Code"
+  ],
+  "stages": {
+    "login": {
+      "system_prompt": "You are a login agent and your task is to authenticate into the Wisconsin ForwardHealth portal. DO NOT TRY MORE THAN ONCE and return the status and success/error message.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Login' link in the top right corner of the ForwardHealth portal homepage.",
+          "Wait for the Sign In page to fully load. You should see a 'Username' input field and a 'Next' button.",
+          "Click on the 'Username' input field and type '{{WISCONSIN_USERNAME}}'.",
+          "Click the 'Next' button to proceed to the password step.",
+          "Wait for the 'Verify with your password' page to fully load. You should see a 'Password' input field and a 'Verify' button.",
+          "Click on the 'Password' input field and type '{{WISCONSIN_PASSWORD}}'.",
+          "Click the 'Verify' button to submit the credentials."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page carefully. If you can see the ForwardHealth interChange portal dashboard — including a navigation bar with items such as 'Home', 'Search', 'Manufacturer', 'Account', 'Site Map', and a welcome message showing the logged-in user's name in the top right — return 'success'. If the login or password form is still showing, or you see any error message such as 'Invalid credentials', 'Login failed', or 'Access denied', return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "1",
+        "reset_prompt": "Click the browser reload button once and stop. Do not attempt login again."
+      }
+    },
+    "navigate": {
+      "system_prompt": "You are a navigation agent and your task is to switch the active manufacturer to the one matching Labeler Code {{WI_LABELER_CODE}} on the Wisconsin ForwardHealth portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Account' menu item in the top navigation bar.",
+          "Wait for the Account Home page to fully load. You should see a list of options including 'Switch Manufacturer'.",
+          "Click the 'Switch Manufacturer' link on the Account Home page.",
+          "Wait for the Switch Manufacturer page to fully load. You should see a table with columns: Labeler Code, Parent Labeler Code, Labeler Name, Address, City, State, ZIP.",
+          "Scan the table rows on the current page looking for a row where the 'Labeler Code' column (the FIRST column, not the Parent Labeler Code column) exactly matches '{{WI_LABELER_CODE}}'. Do NOT select a row where only the Parent Labeler Code matches.",
+          "If the row with Labeler Code '{{WI_LABELER_CODE}}' is not visible on the current page, click the 'Next' pagination link or a numbered page link to navigate to the next page. Repeat this until you find the row where the first 'Labeler Code' column exactly equals '{{WI_LABELER_CODE}}'.",
+          "Once you find the row where the Labeler Code (first column) exactly equals '{{WI_LABELER_CODE}}', click anywhere on that row to select it.",
+          "Wait for the 'Newly Selected Labeler' section at the bottom of the page to populate. Confirm that the 'Labeler Code' field in the 'Newly Selected Labeler' section shows '{{WI_LABELER_CODE}}'.",
+          "Click the 'Switch To' button to complete the manufacturer switch.",
+          "Wait for the page to fully load after switching. You should be redirected to the Drug Rebate Home Page showing the new manufacturer labeler."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. Check the text near the top of the page that says 'You are logged in with manufacturer labeler:'. Confirm that this text includes the labeler code '{{WI_LABELER_CODE}}'. If the logged-in labeler code shown matches '{{WI_LABELER_CODE}}', return 'success'. If the manufacturer switch did not occur or a different labeler code is shown, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "2",
+        "reset_prompt": "Click the browser reload button once and stop. Do not verify or try again."
+      }
+    },
+    "download": {
+      "system_prompt": "You are a download agent and your task is to download both the Electronic Format and PDF Format for every available invoice listed on the Download Invoices page of the Wisconsin ForwardHealth portal. Make sure to complete and verify what you are asked to do.",
+      "user_prompt": {
+        "act": [
+          "Click the 'Download Invoices' link in the Quick Links section on the right side of the Drug Rebate Home Page.",
+          "Wait for the Download Invoices page to fully load. You should see an 'Available Invoices for Download' table with columns: File Name, File Type, Date Available, Date Downloaded, Status.",
+          "Scroll down to verify that the 'Download Selected Invoice' section is visible at the bottom of the page, containing 'Download Electronic Format' and 'Download PDF Format' buttons.",
+          "Starting from the first row in the 'Available Invoices for Download' table, click on the row to select it (it will become highlighted in yellow).",
+          "Wait for the 'Download Selected Invoice' section at the bottom to update and show the Labeler Code and Invoice Period for the selected row.",
+          "Click the 'Download Electronic Format' button in the 'Download Selected Invoice' section. Wait for the download to initiate before proceeding. Do NOT click it again.",
+          "Click the 'Download PDF Format' button in the 'Download Selected Invoice' section. Wait for the download to initiate before proceeding. Do NOT click it again.",
+          "Move to the next row in the 'Available Invoices for Download' table by clicking on it to select it (it will become highlighted in yellow). Wait for the 'Download Selected Invoice' section to update with the new row's details.",
+          "Click the 'Download Electronic Format' button for this newly selected row. Wait for the download to initiate. Do NOT click it again.",
+          "Click the 'Download PDF Format' button for this newly selected row. Wait for the download to initiate. Do NOT click it again.",
+          "Repeat the pattern of: click next unprocessed row → wait for 'Download Selected Invoice' section to update → click 'Download Electronic Format' → wait → click 'Download PDF Format' → wait, for every remaining row in the 'Available Invoices for Download' table until all rows have been processed."
+        ],
+        "verify": {
+          "type": "prompt",
+          "content": "STOP. Do NOT click anything. Look at the current page. Confirm that you are still on the 'Download Invoices' page and that the 'Available Invoices for Download' table is visible. If all rows in the table have been processed (both Electronic Format and PDF Format downloaded for each row) and no errors or warning messages are displayed on the page, return 'success'. If any error message is visible, or the page failed to load, return 'failure'. Return 'success' or 'failure' only."
+        },
+        "retry_count": "3",
+        "reset_prompt": "Close any open dialog or popup. Then scroll to the top of the page and wait for the Download Invoices table to be fully visible before retrying."
+      }
+    }
+  },
+  "logout": "Click the 'Logout' link visible in the top right corner of the ForwardHealth interChange portal page. Wait for the page to return to the main ForwardHealth portal homepage."
+}
